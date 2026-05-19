@@ -1,0 +1,28 @@
+<footer class="footer">
+  <div class="footer__inner">
+
+    <div class="footer__contact">
+      <span class="footer__label">საკონტაქტო</span>
+      <ul class="footer__contact-list">
+        <li>
+          <a [href]="'mailto:' + contactInfo.email" class="footer__link">
+            {{ contactInfo.email }}
+          </a>
+        </li>
+        <li>
+          <a [href]="'tel:' + contactInfo.phone" class="footer__link">
+            {{ contactInfo.phone }}
+          </a>
+        </li>
+        <li class="footer__address">
+          {{ contactInfo.address }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer__copy">
+      &copy; {{ currentYear }}. ყველა უფლება დაცულია.
+    </div>
+
+  </div>
+</footer>

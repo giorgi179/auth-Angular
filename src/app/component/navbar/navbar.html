@@ -1,0 +1,20 @@
+<header class="navbar">
+    <a class="navbar__logo" routerLink="/">
+        <img src="humberger-svgrepo-com.svg" alt="Logo">
+    </a>
+    <nav class="navbar__nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">home</a>
+        @if (isLoggedIn()) {
+        <a routerLink="profile" routerLinkActive="active">profile</a>
+        <button (click)="logout()">
+            <i class="ti ti-logout"></i> logout
+        </button>
+        }
+        @else{
+        <a routerLink="login" routerLinkActive="active">login</a>
+        <a routerLink="register" routerLinkActive="active">register</a>
+        }
+
+
+    </nav>
+</header>

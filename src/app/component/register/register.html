@@ -1,0 +1,102 @@
+<div class="form-wrapper">
+  <div class="form-card">
+    <p class="form-card__title">რეგისტრაცია</p>
+    <form [formGroup]="user">
+
+      <div class="form-row">
+        <div class="field">
+          <label>სახელი <span class="required">*</span></label>
+          <input type="text" placeholder="მაგ: გიორგი" formControlName="firstName"
+            [class.invalid]="user.get('firstName')?.invalid && user.get('firstName')?.touched">
+          @if (user.get('firstName')?.hasError('required') && user.get('firstName')?.touched) {
+            <span class="error">სახელი სავალდებულოა</span>
+          }
+        </div>
+        <div class="field">
+          <label>გვარი <span class="required">*</span></label>
+          <input type="text" placeholder="მაგ: გელაშვილი" formControlName="lastName"
+            [class.invalid]="user.get('lastName')?.invalid && user.get('lastName')?.touched">
+          @if (user.get('lastName')?.hasError('required') && user.get('lastName')?.touched) {
+            <span class="error">გვარი სავალდებულოა</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>ასაკი <span class="required">*</span></label>
+          <input type="number" placeholder="მაგ: 25" formControlName="age"
+            [class.invalid]="user.get('age')?.invalid && user.get('age')?.touched">
+          @if (user.get('age')?.hasError('required') && user.get('age')?.touched) {
+            <span class="error">ასაკი სავალდებულოა</span>
+          }
+        </div>
+        <div class="field">
+          <label>სქესი</label>
+          <select formControlName="gender">
+            <option value="MALE">მამრობითი</option>
+            <option value="FEMALE">მდედრობითი</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row form-row--full">
+        <div class="field">
+          <label>ელ-ფოსტა <span class="required">*</span></label>
+          <input type="email" placeholder="მაგ: giorgi@gmail.com" formControlName="email"
+            [class.invalid]="user.get('email')?.invalid && user.get('email')?.touched">
+          @if (user.get('email')?.hasError('required') && user.get('email')?.touched) {
+            <span class="error">ელ-ფოსტა სავალდებულოა</span>
+          }
+          @if (user.get('email')?.hasError('email') && user.get('email')?.touched) {
+            <span class="error">ელ-ფოსტა არასწორია</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row form-row--full">
+        <div class="field">
+          <label>პაროლი <span class="required">*</span></label>
+          <input type="password" placeholder="მინ. 8 სიმბოლო" formControlName="password"
+            [class.invalid]="user.get('password')?.invalid && user.get('password')?.touched">
+          @if (user.get('password')?.hasError('required') && user.get('password')?.touched) {
+            <span class="error">პაროლი სავალდებულოა</span>
+          }
+          @if (user.get('password')?.hasError('minlength') && user.get('password')?.touched) {
+            <span class="error">პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row form-row--full">
+        <div class="field">
+          <label>მისამართი</label>
+          <input type="text" placeholder="მაგ: თბილისი, რუსთაველის 1" formControlName="address">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>ტელეფონი</label>
+          <input type="text" placeholder="მაგ: 599123456" formControlName="phone">
+        </div>
+        <div class="field">
+          <label>საფოსტო კოდი</label>
+          <input type="text" placeholder="მაგ: 0100" formControlName="zipcode">
+        </div>
+      </div>
+
+      <div class="form-row form-row--full">
+        <div class="field">
+          <label>ავატარი <span class="hint">(არასავალდებულო)</span></label>
+          <input type="text" placeholder="https://example.com/photo.jpg" formControlName="avatar">
+        </div>
+      </div>
+
+      <button class="btn-submit" type="submit" (click)="onSubmit()">
+        რეგისტრაცია
+      </button>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="form-wrapper">
+  <div class="form-card">
+    <p class="form-card__title">შესვლა</p>
+    <form [formGroup]="user">
+
+      <div class="field">
+        <label>ელ-ფოსტა</label>
+        <input type="text" placeholder="giorgi@gmail.com" formControlName="email">
+      </div>
+
+      <div class="field">
+        <label>პაროლი</label>
+        <input type="password" placeholder="მინ. 8 სიმბოლო" 
+               autocomplete="current-password" formControlName="password">
+      </div>
+
+      <button class="btn-submit" type="submit" (click)="onSubmit()">
+        შესვლა
+      </button>
+
+    </form>
+    <p class="form-footer">
+      არ გაქვს ანგარიში? <a routerLink="/register">რეგისტრაცია</a>
+    </p>
+  </div>
+</div>
